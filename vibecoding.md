@@ -580,6 +580,16 @@ exactly when things are busiest.
 person, and it stops being fine with more than one contributor (see above). With one
 person a forgotten step is a mistake; with two it is a mistake that lands on somebody else.
 
+### Enforced gates in the pipeline
+
+**Today most of my rules are written down, and almost none are enforced.** A charter says an
+agent must ask before it writes to production; nothing stops it if it does not. That works while
+one careful person is watching.
+
+**What it needs:** one verify command per project that runs everything that has to pass, and hard
+stops, not reminders, on the two things that cannot be undone: a secret in a commit and a write
+to the production database.
+
 ### Loop-based development, a.k.a. loop engineering
 
 **The biggest change in how the work feels since the vault itself.** Everything in the stages above is, at
@@ -595,6 +605,32 @@ definition of done, which is why the specs and the tests matter more here, not l
 a budget and a stop condition, and narrow permissions, because an agent that can retry forever will.
 And the [checking habit](#how-the-agents-check-things) applies with full force: *a check that could not run
 is not a check that passed*, and a loop will happily report green on one.
+
+### Agents that learn from feedback
+
+**The agents make judgment calls, and an editor corrects some of them.** At Justine.news every
+story an agent is unsure about goes to a person for a yes or a no. Those decisions are stored,
+and so far nothing reads them.
+
+**The step:** feed the editor’s decisions back into the agent’s instructions, so it improves on
+the calls it gets wrong, with a person approving each change to those instructions.
+
+### LLM-based evals
+
+**Before changing an agent’s instructions, I want to know whether the change made it better.** An
+eval is a fixed set of cases with the right answers, run against the agent before and after.
+
+**Where it starts:** what counts as on topic at Justine.news. A frozen set of articles with the
+editor’s verdict, and a report of every case where the agent and the editor disagree. Not built
+yet.
+
+### Agent teams for go-to-market
+
+**So far each agent works alone:** it reads its own queue, writes the next one and exits. The
+next step is agents that hand work to each other, from finding an organization that might care
+to drafting the first message, with a person reading every message before it is sent.
+
+**I have one test bed and no verdict yet.**
 
 ### AI via APIs *(in progress)*
 
@@ -635,7 +671,7 @@ could no longer see the public pages.
 **Which app is next is not decided.** Tools that change something in an app, not just read from
 it, are a different matter: sign-in, narrow permissions and a longer review.
 
-### Use of open models
+### Use of open models *(in progress)*
 
 I have barely started here — a week or two of poking at it. Most likely it starts on my own
 machine and maybe moves to the cloud later. The reports are good and improving
@@ -644,6 +680,33 @@ availability for routine work.
 
 **I have nothing useful to report yet.** Listed because it is clearly next, not because I have an
 opinion worth having.
+
+### Social sign-in *(in progress)*
+
+**Signing in with an account people already have.** Sign in with Bluesky is live in beta at
+Justine.news, where most readers already have that account. Google and Facebook are next.
+
+### A trust page on every app *(in progress)*
+
+**A public page that says where the app stands against the security and privacy standards a
+reader will look for.** No badges and no “compliant”: those belong to paid audits I have not had.
+The pattern is the one the accessibility statement already uses: what is claimed, the evidence,
+and the known gaps.
+
+**Status:** the standard is written, the first page is due by the end of December, and none has
+shipped yet.
+
+### Payments
+
+**None of the apps charges anything yet.** Checkout and paid plans come with the first app that
+is ready for them, and with them a list of things I have not had to think about so far: refunds,
+receipts, tax, and what happens to an account when a card fails.
+
+### Open source
+
+**Releasing data and code, and contributing to other projects.** The engine behind Justine.news
+is meant to become a repository of its own, so that others can run a newsroom on a topic of their
+own. License and home are not decided.
 
 ### Hosting it myself
 
