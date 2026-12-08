@@ -3,7 +3,7 @@
 > How to take advantage of AI-assisted web development tools as a non-technical contributor
 > — one stage at a time, in the order things actually arrived.
 
-*Last updated: 2026-11-09 · Companion to [the setup manual](setup.md)*
+*Last updated: 2026-12-08 · Companion to [the setup manual](setup.md)*
 
 **Read this as a menu, not a ladder.** Every stage below was useful on its own, often for
 months. Nothing here needs the stage after it. Each one got added when a new *want* appeared —
@@ -616,6 +616,24 @@ answer whenever it is asked.
 **What it needs:** an always-on place for the scheduled agents to run, their keys in a secrets
 store rather than files on disk, a spending cap per run, and an alert when a run fails *or simply
 doesn’t happen*.
+
+### MCP *(in progress)*
+
+*(Model Context Protocol: a standard way for an AI assistant to use another application’s tools
+and data.)*
+
+**One server is live.** Justine.news answers at `justine.news/mcp`: a reader connects their own
+assistant and asks the archive in plain language. The assistant searches the stories or fetches
+a digest, and links back to the original articles. It is read-only, has three tools, and returns
+nothing a signed-out visitor cannot already see. It took an afternoon, and it is written in the
+site’s own code, where it can be tested.
+
+**The work was in the “never” list:** what no tool may return, each line with a test that proves
+it. Writing that list also turned up a bug nobody had gone looking for: readers who signed in
+could no longer see the public pages.
+
+**Which app is next is not decided.** Tools that change something in an app, not just read from
+it, are a different matter: sign-in, narrow permissions and a longer review.
 
 ### Use of open models
 
